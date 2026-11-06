@@ -9,7 +9,7 @@ import {
     NutrientsModule,
     ReferencesModule,
     ScientificNamesModule,
-    // XlsxModule,
+    XlsxModule,
 } from "./modules";
 
 @Module({
@@ -31,7 +31,7 @@ import {
         NutrientsModule,
         ReferencesModule,
         ScientificNamesModule,
-        // XlsxModule,
+        XlsxModule,
     ],
 })
 export class AppModule {

@@ -4,5 +4,5 @@ export class Macronutrient extends Nutrient {
     /**
      * The nutrients that make up this macronutrient.
      */
-    public declare components: Nutrient[];
+    public declare components: Macronutrient[];
 }

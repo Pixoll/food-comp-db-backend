@@ -14,6 +14,7 @@ export class NutrientsService {
             .leftJoin("micronutrient as m", "m.id", "n.id")
             .select([
                 "n.id",
+                "n.code",
                 "n.type",
                 "n.name",
                 "n.measurement_unit as measurementUnit",
@@ -53,6 +54,17 @@ export class NutrientsService {
         return !!nutrient;
     }
 
+    public async nutrientCodeExists(code: string, measurementUnit: string): Promise<boolean> {
+        const nutrient = await this.db
+            .selectFrom("nutrient")
+            .select("id")
+            .where("code", "=", code)
+            .where("measurement_unit", "like", measurementUnit)
+            .executeTakeFirst();
+
+        return !!nutrient;
+    }
+
     public async nutrientsExistById(ids: number[]): Promise<boolean[]> {
         const nutrients = await this.db
             .selectFrom("nutrient")
@@ -66,13 +78,14 @@ export class NutrientsService {
     }
 
     public async createNutrient(newNutrient: NewNutrientDto): Promise<void> {
-        const { type, name, measurementUnit, standardized, note, parentId, micronutrientType } = newNutrient;
+        const { code, type, name, measurementUnit, standardized, note, parentId, micronutrientType } = newNutrient;
 
         await this.db.transaction().execute(async (tsx) => {
             const { insertId } = await tsx
                 .insertInto("nutrient")
                 .values({
                     parent_id: parentId,
+                    code,
                     type,
                     name,
                     measurement_unit: measurementUnit,

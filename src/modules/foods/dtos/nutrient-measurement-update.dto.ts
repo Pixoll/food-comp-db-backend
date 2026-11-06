@@ -1,7 +1,7 @@
 import { ArrayUnique, IsId, IsOptional } from "@decorators";
 import { BadRequestException, NotFoundException } from "@nestjs/common";
 import { getMissingIds } from "@utils/arrays";
-import { ArrayMinSize, IsArray, IsNumber, Min } from "class-validator";
+import { IsArray, IsNumber, Min, ValidateIf } from "class-validator";
 import { NutrientsService } from "../../nutrients";
 import { ReferencesService } from "../../references";
 
@@ -25,23 +25,23 @@ export class NutrientMeasurementUpdateDto {
     public declare average?: number;
 
     /**
-     * The deviation value of the measurement.
+     * The deviation value of the measurement. Use `null` to clear it.
      *
      * @example 5
      */
     @Min(0)
     @IsNumber()
-    @IsOptional()
-    public declare deviation?: number;
+    @ValidateIf((o: NutrientMeasurementUpdateDto) => o.deviation !== undefined && o.deviation !== null)
+    public declare deviation?: number | null;
 
     /**
-     * An array with all the reference codes of the measurement.
+     * An array with all the reference codes of the measurement. Omit it to keep the current references,
+     * or send an empty array to remove all of them.
      *
      * @example [1, 47]
      */
     @ArrayUnique()
     @IsId({ each: true })
-    @ArrayMinSize(1)
     @IsArray()
     @IsOptional()
     public declare referenceCodes?: number[];
@@ -67,7 +67,7 @@ export class NutrientMeasurementUpdateDto {
             throw new NotFoundException(`Nutrient ${this.nutrientId} doesn't exist`);
         }
 
-        if (this.referenceCodes) {
+        if (this.referenceCodes && this.referenceCodes.length > 0) {
             const referencesExist = await referencesService.referencesExist(this.referenceCodes);
             const missing = getMissingIds(this.referenceCodes, referencesExist);
 

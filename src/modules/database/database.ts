@@ -412,7 +412,7 @@ export namespace Database {
          */
         id: Generated<BigIntString>;
         /**
-         * SQL: `code char(8) unique not null check (code = upper(code) and length(code) = 8)`
+         * SQL: `code varchar(8) unique not null check (code = upper(code) and char_length(code) between 1 and 8)`
          */
         code: string;
         /**
@@ -634,6 +634,13 @@ export namespace Database {
          * - SQL: `id smallint unsigned primary key auto_increment`
          */
         id: Generated<number>;
+        /**
+         * - SQL: `code varchar(16) check (code is null or code != "")`
+         * - Unique: `(code, measurement_unit)`
+         *
+         * Código del nutriente en el Excel BDCA (fila 3 de "Composición alimentos", sin los <>).
+         */
+        code: string | null;
         /**
          * - SQL: `type enum("energy", "macronutrient", "component", "micronutrient") not null`
          */

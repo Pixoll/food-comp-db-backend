@@ -6,3 +6,4 @@ export { GroupsModule } from "./groups";
 export { NutrientsModule } from "./nutrients";
 export { ReferencesModule } from "./references";
 export { ScientificNamesModule } from "./scientific-names";
+export { XlsxModule } from "./xlsx";

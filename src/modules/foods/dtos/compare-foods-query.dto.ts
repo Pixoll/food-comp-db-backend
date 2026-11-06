@@ -10,7 +10,7 @@ export class CompareFoodsQueryDto {
      *
      * @example ["CLA0001B", "CLA0002B"]
      */
-    @Length(8, 8, { each: true })
+    @Length(1, 8, { each: true })
     @IsAlphanumeric(undefined, { each: true })
     @ArrayUnique()
     @ArrayMinSize(2)

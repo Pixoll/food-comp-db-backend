@@ -9,6 +9,14 @@ export class Nutrient implements CamelCaseRecord<NullToOptionalRecord<Omit<Datab
     public declare id: number;
 
     /**
+     * The code of the nutrient in the BDCA spreadsheet (row 3 of "Composición alimentos", without the angle brackets).
+     * Used to match spreadsheet columns when importing.
+     *
+     * @example "PROCNT"
+     */
+    public declare code?: string;
+
+    /**
      * The name of the nutrient.
      *
      * @example "Thiamine (Vitamin B1)"

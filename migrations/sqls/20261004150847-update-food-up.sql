@@ -6,10 +6,6 @@ alter table food
 
 alter table food
     add column
-        portion_quantity int unsigned null check (portion_quantity is null or portion_quantity > 0) after others;
-
-alter table food
-    add column
         food_name varchar(255) null check (food_name is null or food_name != '') after code;
 
 alter table food

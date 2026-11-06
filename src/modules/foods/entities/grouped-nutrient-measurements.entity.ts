@@ -59,10 +59,11 @@ export class GroupedNutrientMeasurements {
                 }
             }
         }
+
         const topLevelMacronutrientMeasurements: MacronutrientMeasurement[] = [];
 
-        for (const { id, parentId } of nutrientMeasurements) {
-            const macronutrient = macronutrients.get(+id);
+        for (const { nutrientId, parentId } of nutrientMeasurements) {
+            const macronutrient = macronutrients.get(nutrientId);
 
             if (!macronutrient) {
                 continue;
@@ -76,8 +77,9 @@ export class GroupedNutrientMeasurements {
                 topLevelMacronutrientMeasurements.push(macronutrient);
             }
         }
+
         this.energy = energy;
-        this.macronutrients = [...macronutrients.values()];
+        this.macronutrients = topLevelMacronutrientMeasurements;
         this.micronutrients = { vitamins, minerals };
     }
 }

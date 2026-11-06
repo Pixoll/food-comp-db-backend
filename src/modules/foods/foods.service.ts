@@ -639,60 +639,47 @@ export class FoodsService {
             }]));
 
             const newMeasurementReferences: Database.NewMeasurementReference[] = [];
-            const deletedMeasurementRefs = {
-                measurementIds: [] as Database.BigIntString[],
-                referenceCodes: [] as number[],
-            };
+            const deletedMeasurementRefs: Array<{ measurementId: Database.BigIntString; referenceCode: number }> = [];
 
             for (const measurement of nutrientMeasurements) {
                 const { nutrientId } = measurement;
-                const referenceCodes = new Set(measurement.referenceCodes ?? []);
 
-                if (referenceCodes.size === 0) {
+                // undefined keeps the current references, an empty array removes all of them
+                if (!measurement.referenceCodes) {
                     continue;
                 }
 
+                const referenceCodes = new Set(measurement.referenceCodes);
                 const { id, codes } = measurements.get(nutrientId)!;
 
-                if (!currentNutrientIds.has(nutrientId)) {
-                    for (const code of referenceCodes) {
+                for (const code of referenceCodes) {
+                    if (!codes.has(code)) {
                         newMeasurementReferences.push({
                             measurement_id: id,
                             reference_code: code,
                         });
                     }
-                    continue;
-                }
-
-                for (const code of referenceCodes) {
-                    if (codes.has(code)) {
-                        continue;
-                    }
-
-                    newMeasurementReferences.push({
-                        measurement_id: id,
-                        reference_code: code,
-                    });
                 }
 
                 for (const code of codes) {
-                    if (referenceCodes.has(code)) {
-                        continue;
+                    if (!referenceCodes.has(code)) {
+                        deletedMeasurementRefs.push({ measurementId: id, referenceCode: code });
                     }
-
-                    deletedMeasurementRefs.measurementIds.push(id);
-                    deletedMeasurementRefs.referenceCodes.push(code);
                 }
             }
 
-            if (deletedMeasurementRefs.measurementIds.length > 0 && deletedMeasurementRefs.referenceCodes.length > 0) {
+            if (deletedMeasurementRefs.length > 0) {
+                // delete exact (measurement, reference) pairs; two separate "in" lists would also
+                // delete combinations that were not requested
                 await tsx
                     .deleteFrom("measurement_reference")
-                    .where((eb) => eb.and([
-                        eb("measurement_id", "in", deletedMeasurementRefs.measurementIds),
-                        eb("reference_code", "in", deletedMeasurementRefs.referenceCodes),
-                    ]))
+                    .where((eb) => eb.or(deletedMeasurementRefs.map(ref => eb.and([
+                        eb("measurement_id", "=", ref.measurementId),
+                        eb("reference_code", "=", ref.referenceCode),
+                    ]))))
                     .execute();
+
+                updated = true;
             }
 
             if (newMeasurementReferences.length > 0) {
@@ -752,7 +739,7 @@ export type GetFoodResult = {
     references: FoodReference[];
 };
 
-export type FoodNutrientMeasurement = FoodMeasurement & CamelCaseRecord<Omit<Database.Nutrient, "id">> & {
+export type FoodNutrientMeasurement = FoodMeasurement & CamelCaseRecord<Omit<Database.Nutrient, "id" | "code">> & {
     micronutrientType: MicronutrientType | null;
 };
 

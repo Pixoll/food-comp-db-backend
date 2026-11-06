@@ -28,9 +28,10 @@ export class GroupedNutrients {
         const vitamins: Nutrient[] = [];
         const minerals: Nutrient[] = [];
 
-        for (const { id, type, name, measurementUnit, standardized, note, micronutrientType } of nutrients) {
+        for (const { id, code, type, name, measurementUnit, standardized, note, micronutrientType } of nutrients) {
             const commonData: Nutrient = {
                 id,
+                ...code && { code },
                 name,
                 measurementUnit,
                 standardized: !!standardized,

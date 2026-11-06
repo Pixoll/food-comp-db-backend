@@ -21,6 +21,9 @@ import { FoodsService } from "../foods.service";
 import { NewNutrientMeasurementDto } from "./new-nutrient-measurement.dto";
 import { NutrientMeasurementUpdateDto } from "./nutrient-measurement-update.dto";
 
+/**
+ * Only the provided properties are updated. Optional text and id properties accept `null` to clear them.
+ */
 export class FoodUpdateDto {
     /**
      * The primary name of the food.
@@ -30,7 +33,7 @@ export class FoodUpdateDto {
     @Length(1, 255)
     @IsString()
     @IsOptional()
-    public declare foodName?: string;
+    public declare foodName?: string | null;
 
     /**
      * The common name of the food.
@@ -40,7 +43,7 @@ export class FoodUpdateDto {
     @Length(1, 255)
     @IsString()
     @IsOptional()
-    public declare commonName?: string;
+    public declare commonName?: string | null;
 
     /**
      * The ID of the food group.
@@ -58,7 +61,7 @@ export class FoodUpdateDto {
      */
     @IsId()
     @IsOptional()
-    public declare scientificNameId?: number;
+    public declare scientificNameId?: number | null;
 
     /**
      * Any additional observations about the food.
@@ -68,7 +71,7 @@ export class FoodUpdateDto {
     @Length(1, 200)
     @IsString()
     @IsOptional()
-    public declare observation?: string;
+    public declare observation?: string | null;
 
     /**
      * Other additional information about the food.
@@ -78,7 +81,7 @@ export class FoodUpdateDto {
     @Length(1, 1000)
     @IsString()
     @IsOptional()
-    public declare others?: string;
+    public declare others?: string | null;
 
     /**
      * The quantity of portion units that make up the 100g base.
@@ -88,7 +91,7 @@ export class FoodUpdateDto {
     @Min(1)
     @IsInt()
     @IsOptional()
-    public declare portionQuantity?: number;
+    public declare portionQuantity?: number | null;
 
     /**
      * An array of nutrient measurements of the food.
@@ -134,7 +137,7 @@ export class FoodUpdateDto {
         const currentNutrientIds = await foodsService.getCurrentFoodMeasurementNutrientIds(foodId);
 
         for (const nutrientMeasurement of this.nutrientMeasurements ?? []) {
-            if (!currentNutrientIds.has(nutrientMeasurement.nutrientId)) {
+            if (currentNutrientIds.has(nutrientMeasurement.nutrientId)) {
                 await nutrientMeasurement.validate(nutrientsService, referencesService);
                 continue;
             }

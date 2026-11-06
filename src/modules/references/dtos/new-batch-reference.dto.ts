@@ -17,7 +17,7 @@ export class NewBatchReferenceDto {
      *
      * @example "A Study on Beef Quality"
      */
-    @Length(1, 300)
+    @Length(1, 1000)
     @IsString()
     @IsNotEmpty()
     public declare text: string;

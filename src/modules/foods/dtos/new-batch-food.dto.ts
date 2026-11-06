@@ -13,7 +13,7 @@ export class NewBatchFoodDto extends NewFoodDto {
      *
      * @example "CLA0001B"
      */
-    @Length(8, 8)
+    @Length(1, 8)
     @IsAlphanumeric()
     @IsString()
     public declare code: string;
