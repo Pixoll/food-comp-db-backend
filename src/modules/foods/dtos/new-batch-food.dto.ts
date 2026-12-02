@@ -11,7 +11,7 @@ export class NewBatchFoodDto extends NewFoodDto {
     /**
      *
      *
-     * @example "CLA0001B"
+     * @example "CLB01"
      */
     @Length(1, 8)
     @IsAlphanumeric()

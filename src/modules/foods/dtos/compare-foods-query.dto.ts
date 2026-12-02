@@ -8,7 +8,7 @@ export class CompareFoodsQueryDto {
     /**
      * An array of food codes.
      *
-     * @example ["CLA0001B", "CLA0002B"]
+     * @example ["CLB01", "CLD0104"]
      */
     @Length(1, 8, { each: true })
     @IsAlphanumeric(undefined, { each: true })

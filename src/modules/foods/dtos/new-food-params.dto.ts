@@ -6,7 +6,7 @@ export class NewFoodParamsDto {
     /**
      * The code of the new food.
      *
-     * @example "CLA0001B"
+     * @example "CLB01"
      */
     @Length(1, 8)
     @IsAlphanumeric()

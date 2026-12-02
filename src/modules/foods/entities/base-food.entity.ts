@@ -3,7 +3,7 @@ export class BaseFood {
     /**
      * The code of the food.
      *
-     * @example "CLA0001B"
+     * @example "CLB01"
      */
     public declare code: string;
 
