@@ -469,7 +469,7 @@ function planFood(raw: RawFoodRow, context: {
     };
     const food = planned.preview;
 
-    if (!/^[A-Z0-9]{1,8}$/.test(raw.code)) {
+    if (!/^CL[A-HJ-NP-U]0[1-9]\d{0,3}$/.test(raw.code)) {
         errors.push({ type: XlsxIssueType.INVALID_CODE, value: raw.code });
     }
 
